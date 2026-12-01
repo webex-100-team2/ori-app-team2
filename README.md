@@ -19,7 +19,7 @@ npm run dev
 | カレンダー | | `src/pages/home/` | [home.md](docs/tasks/home.md) |
 | 予定の登録・編集 | | `src/pages/event-form/` | [event-form.md](docs/tasks/event-form.md) |
 | 予定の詳細 | | `src/pages/event-detail/` | [event-detail.md](docs/tasks/event-detail.md) |
-| 推しの登録・編集 | （2 周目） | `src/pages/oshis/` | |
+| 推しの登録・編集 | （予定の詳細の担当） | `src/pages/oshis/` | [oshis.md](docs/tasks/oshis.md) |
 
 ## AI に書いてもらうとき
 
