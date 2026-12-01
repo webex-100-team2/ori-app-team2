@@ -1,17 +1,21 @@
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { EVENT_TYPES, TICKET_STATUSES } from "../../eventTypes.js";
 import "./EventFormPage.css";
 
 function EventFormPage() {
   const navigate =useNavigate();
   
   //7個の要素
-  const[title,]=useState("");
-  const[date,]
-  const[time,]=useState("");
-  const[place,]=useState("");
-  const[type,]=useState("");
-  const[ticket,]=useState("");
-  const[memo]=useState("");
+  const[title,setTitle]=useState("");
+  const[date,setDate]=useState("");
+  const[time,setTime]=useState("");
+  const[place,setPlace]=useState("");
+  const[type,setType]=useState("");
+  const[ticket,setTicket]=useState("");
+  const[memo,setMemo]=useState("");
  
+  return (
     <div>
       
       <h1>予定の登録・編集</h1>
