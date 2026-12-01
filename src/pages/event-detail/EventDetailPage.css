@@ -1,0 +1,39 @@
+.event-detail {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.event-detail h1 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.event-detail p {
+  margin: 6px 0;
+}
+
+.event-detail .event-detail-label {
+  color: #9ca3af;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.event-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  margin-bottom: 20px;
+}
+
+.event-actions button {
+  padding: 8px 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.event-actions .delete-button {
+  color: #ef4444;
+}
