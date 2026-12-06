@@ -7,6 +7,7 @@ import HomePage from "./pages/home/HomePage.jsx";
 import EventFormPage from "./pages/event-form/EventFormPage.jsx";
 import EventDetailPage from "./pages/event-detail/EventDetailPage.jsx";
 import OshiPage from "./pages/oshis/OshiPage.jsx";
+import MoneyPage from "./pages/money/MoneyPage.jsx";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -36,6 +37,7 @@ function App() {
         <Route path="/events/:id" element={<EventDetailPage user={user} />} />
         <Route path="/events/:id/edit" element={<EventFormPage user={user} />} />
         <Route path="/oshis" element={<OshiPage user={user} />} />
+        <Route path="/money" element={<MoneyPage user={user} />} />
       </Routes>
     </BrowserRouter>
   );

@@ -9,12 +9,26 @@ function EventDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [event, setEvent] = useState(null);
+  const [oshi, setOshi] = useState(null);
   async function getEvent() {
+    setOshi(null);
+
     const snapshot = await getDoc(doc(db, "events", id));
+
     if (snapshot.exists()) {
-      setEvent(snapshot.data());
+      const eventData = snapshot.data();
+      setEvent(eventData);
+
+      if (eventData.oshiId) {
+        const oshiSnapshot = await getDoc(doc(db, "oshis", eventData.oshiId));
+
+        if (oshiSnapshot.exists()) {
+          setOshi(oshiSnapshot.data());
+        }
+      }
     }
   }
+
   useEffect(() => {
     getEvent();
   }, [id]);
@@ -35,6 +49,12 @@ function EventDetailPage() {
 
   return (
     <div className="event-detail">
+      {oshi !== null && (
+        <div>
+          {oshi.icon} {oshi.name}
+        </div>
+      )}
+
       <h1>{event.title}</h1>
 
       <p>
