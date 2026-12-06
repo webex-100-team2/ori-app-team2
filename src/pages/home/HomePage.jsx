@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { onAuthStateChanged } from "firebase/auth";
+import { onAuthStateChanged, signOut } from "firebase/auth";
 import { collection, query, where, orderBy, getDocs } from "firebase/firestore";
 import { db, auth } from "../../firebase";
 import { getTypeColor } from "../../eventTypes";
+import "./HomePage.css";
 
 // 年・月・日を "YYYY-MM-DD" 形式の文字列にする関数
 const formatDate = (y, m, d) => {
@@ -12,8 +13,12 @@ const formatDate = (y, m, d) => {
   return `${y}-${mm}-${dd}`;
 };
 
-export default function HomePage() {
+export default function HomePage(props) {
   const navigate = useNavigate();
+
+  const logout = async () => {
+    await signOut(auth);
+  };
 
   // 今日の日付（年・月・日）
   const today = new Date();
@@ -106,9 +111,8 @@ export default function HomePage() {
 
   return (
     <div style={{ maxWidth: "600px", margin: "0 auto", padding: "16px" }}>
-      {/* ========================================================= */}
-      {/* 既存のログインユーザー名とログアウトボタンをここ残す       */}
-      {/* ========================================================= */}
+      <p>{props.user.displayName} さん</p>
+      <button onClick={logout}>ログアウト</button>
 
       {/* 年月と月の切り替えボタン */}
       <div
