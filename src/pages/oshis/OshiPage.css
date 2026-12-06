@@ -1,0 +1,138 @@
+.oshi-page {
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 28px;
+  background: linear-gradient(135deg, #fff0f7, #f0eaff, #eaf7ff);
+  border-radius: 24px;
+  color: #654f75;
+}
+
+/* タイトル */
+.oshi-page h1 {
+  color: #b34d91;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.oshi-page h1::before {
+  content: " °˖✧ ";
+}
+.oshi-page h1::after {
+  content: " ✧˖° ";
+}
+
+/* カレンダーに戻るリンク */
+.oshi-page a {
+  color: #9272ba;
+  font-weight: bold;
+}
+
+/* 入力欄全体 */
+.oshi-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+  padding: 20px;
+  background-color: white;
+  border: 2px solid #f1cde8;
+  border-radius: 20px;
+}
+
+/* 入力欄のラベル */
+.oshi-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #a05d94;
+  font-weight: bold;
+}
+
+/* 入力欄 */
+.oshi-form input {
+  box-sizing: border-box;
+  height: 42px;
+  padding: 10px;
+  background-color: #fff8fc;
+  border: 2px solid #eac4e1;
+  border-radius: 12px;
+  outline: none;
+}
+
+.oshi-form input:focus {
+  border-color: #d65b9d;
+}
+
+/* ボタン共通 */
+.oshi-page button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 24px;
+  background-color: #e8dfff;
+  color: #7854ae;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* 登録・保存・キャンセルボタン */
+.oshi-form button {
+  height: 42px;
+  background-color: #d65b9d;
+  color: white;
+}
+
+/* マウスを乗せたとき */
+.oshi-page button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+/* 推し一覧のカード */
+.oshi-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background-color: white;
+  border: 1px solid #ebd9ed;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px #d9b8e333;
+}
+
+/* 推しのアイコン */
+.oshi-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  font-size: 28px;
+  background-color: #ffe0ef;
+  border-radius: 50%;
+}
+
+/* アイコンの背景色を交互に変更 */
+.oshi-row:nth-of-type(3n + 1) .oshi-icon {
+  background-color: #e9dfff;
+}
+
+.oshi-row:nth-of-type(3n + 2) .oshi-icon {
+  background-color: #fff0c7;
+}
+
+/* 推しの名前 */
+.oshi-name {
+  flex: 1;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+/* 削除ボタン */
+.oshi-page .oshi-delete {
+  color: #cb4167;
+  background-color: #ffe5ec;
+}
