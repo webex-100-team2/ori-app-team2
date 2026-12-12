@@ -1,0 +1,223 @@
+.home {
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 28px;
+  background: linear-gradient(135deg, #fff0f7, #f0eaff, #eaf7ff);
+  border-radius: 24px;
+  color: #654f75;
+}
+
+/* ヘッダー */
+.home .home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.home .home-user {
+  margin: 0;
+  font-weight: bold;
+  color: #a05d94;
+}
+
+.home .home-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.home a {
+  padding: 8px 16px;
+  border-radius: 24px;
+  background-color: white;
+  border: 2px solid #f1cde8;
+  color: #9272ba;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.home a:hover {
+  transform: translateY(-2px);
+  border-color: #d65b9d;
+  color: #b34d91;
+}
+
+/* ボタン共通 */
+.home button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 24px;
+  background-color: #e8dfff;
+  color: #7854ae;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.home button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+/* 年月と月の切り替えボタン */
+.home .home-month-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.home .home-month-nav h2 {
+  margin: 0;
+  color: #b34d91;
+}
+
+/* カレンダー本体 */
+.home .home-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background-color: white;
+  border: 2px solid #f1cde8;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px #d9b8e333;
+}
+
+.home .home-weekday {
+  text-align: center;
+  font-weight: bold;
+  padding: 10px 0;
+  border-right: 1px solid #ebd9ed;
+  border-bottom: 1px solid #ebd9ed;
+  background-color: #fff8fc;
+}
+
+.home .home-day-empty {
+  aspect-ratio: 1 / 1;
+  border-right: 1px solid #ebd9ed;
+  border-bottom: 1px solid #ebd9ed;
+  background-color: #fff8fc;
+  box-sizing: border-box;
+}
+
+.home .home-day {
+  aspect-ratio: 1 / 1;
+  border-right: 1px solid #ebd9ed;
+  border-bottom: 1px solid #ebd9ed;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  transition: 0.15s;
+}
+
+.home .home-day:hover {
+  filter: brightness(0.98);
+}
+
+.home .home-weekday:nth-child(7n),
+.home .home-day-empty:nth-child(7n),
+.home .home-day:nth-child(7n) {
+  border-right: none;
+}
+
+/* カレンダーマス内の予定丸枠 */
+.home .home-day-events {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.home .home-day-event-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 1;
+  background-color: white;
+}
+
+.home .home-day-event-more {
+  font-size: 11px;
+  font-weight: bold;
+  color: #b34d91;
+}
+
+/* 選択した日の予定一覧 */
+.home .home-selected-section {
+  margin-top: 24px;
+}
+
+.home .home-selected-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.home .home-selected-header h3 {
+  margin: 0;
+  color: #b34d91;
+}
+
+.home .home-add-button {
+  background-color: #d65b9d;
+  color: white;
+}
+
+.home .home-empty-message {
+  color: #9272ba;
+}
+
+.home .home-event-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.home .home-event-item {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background-color: white;
+  border: 1px solid #ebd9ed;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px #d9b8e333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: 0.2s;
+}
+
+.home .home-event-item:hover {
+  transform: translateY(-2px);
+  border-color: #eac4e1;
+}
+
+.home .home-event-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  font-size: 16px;
+  line-height: 1;
+  background-color: #fff8fc;
+}
