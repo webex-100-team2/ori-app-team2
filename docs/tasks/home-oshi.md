@@ -103,10 +103,14 @@ CSS はどのページにも効く。`button { ... }` のように書くと、�
 
 ### ステップ 7：アイコンを `OshiIcon` で出す（3 周目の準備）
 
-推しのアイコンに画像も使えるようにする（[設計書](../design.md) の「推しのアイコンの画像」）。アイコンを出す部品 `src/components/OshiIcon.jsx` が `main` に入っているので、先に `main` を取り込む。
+推しのアイコンに画像も使えるようにする（[設計書](../design.md) の「推しのアイコンの画像」）。アイコンを出す部品 `src/components/OshiIcon.jsx` は `main` に入っている。
+
+ステップ 6 までは PR #7 でマージ済み。`home-2` はもう使わず、最新の `main` から新しいブランチを作る。
 
 ```
+git checkout main
 git pull --no-rebase --no-edit origin main
+git checkout -b home-3
 ```
 
 ```jsx
