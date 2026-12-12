@@ -1,0 +1,280 @@
+/* ページ全体 */
+.money-page {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f8f5ff;
+  color: #62478c;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+.money-page * {
+  box-sizing: border-box;
+}
+
+/* タイトル */
+.money-page h1 {
+  font-size: 28px;
+  color: #b34d91;
+  margin: 0 0 12px;
+}
+
+/* カレンダーに戻る */
+.money-page a {
+  color: #9272ba;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.money-page a:hover {
+  color: #b34d91;
+  text-decoration: underline;
+}
+
+/* ボタン共通 */
+.money-page button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.money-page button:hover {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+/* 月の切り替え */
+.money-page .month-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffffcc;
+  border: 1px solid #e8dfff;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin: 24px 0 20px;
+}
+
+.money-page .month-navigation h2 {
+  font-size: 22px;
+  margin: 0;
+  color: #62478c;
+}
+
+.money-page .month-navigation button {
+  background: #e8dfff;
+  color: #7654b5;
+}
+
+/* 支出登録フォーム */
+.money-page .money-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #ffffffdd;
+  border: 1px solid #eac4e1;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+/* 入力項目 */
+.money-page .money-form label {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  min-width: 140px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #62478c;
+}
+
+/* 入力欄 */
+.money-page input,
+.money-page select {
+  width: 100%;
+  height: 44px;
+  padding: 10px 12px;
+  background: #fffaff;
+  border: 1px solid #eac4e1;
+  border-radius: 10px;
+  color: #62478c;
+  font-size: 14px;
+}
+
+.money-page input:focus,
+.money-page select:focus {
+  border-color: #d65b9d;
+  outline: none;
+  box-shadow: 0 0 0 3px #ffe0f0;
+}
+
+/* 登録・保存ボタン */
+.money-page .money-form button {
+  height: 44px;
+  background: #d65b9d;
+  color: white;
+}
+
+/* キャンセルボタン */
+.money-page .money-form button + button {
+  background: #e8dfff;
+  color: #7654b5;
+}
+
+/* 合計金額 */
+.money-page .expense-summary {
+  background: linear-gradient(120deg, #ede5fa, #f9e8f3);
+  border: 1px solid #e8dfff;
+  border-radius: 18px;
+  padding: 28px 20px;
+  margin-bottom: 28px;
+  text-align: center;
+  color: #7654b5;
+}
+
+.money-page .expense-summary h2 {
+  font-size: 32px;
+  margin: 0 0 18px;
+  color: #7654b5;
+}
+
+/* 科目ごとの合計 */
+.money-page .category-totals {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.money-page .category-totals p {
+  background: #ffffffcc;
+  color: #7654b5;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* 支出履歴 */
+.money-page .expense-list {
+  color: #62478c;
+}
+
+.money-page .expense-list h2 {
+  font-size: 21px;
+  color: #b34d91;
+  margin: 0 0 16px;
+}
+
+/* 支出履歴の各行 */
+.money-page .expense-row {
+  display: grid;
+  grid-template-columns: 70px 100px minmax(0, 1fr) 110px auto auto;
+  align-items: center;
+  gap: 14px;
+  background: #ffffffdd;
+  border: 1px solid #e8dfff;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+/* 日付 */
+.money-page .expense-row span:nth-child(1) {
+  color: #9272ba;
+}
+
+/* 科目ラベル */
+.money-page .expense-row span:nth-child(2) {
+  background: #d5efff;
+  color: #427da5;
+  border-radius: 20px;
+  padding: 7px 10px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* 支出内容 */
+.money-page .expense-row span:nth-child(3) {
+  overflow-wrap: anywhere;
+}
+
+/* 支出金額 */
+.money-page .expense-row span:nth-child(4) {
+  font-weight: bold;
+  text-align: right;
+  color: #62478c;
+}
+
+/* 編集ボタン */
+.money-page .money-edit {
+  background: #e8dfff;
+  color: #7654b5;
+}
+
+/* 削除ボタン */
+.money-page .money-delete {
+  background: #ffd6ec;
+  color: #b34d91;
+}
+
+/* スマホ画面への対応 */
+@media (max-width: 768px) {
+  .money-page {
+    padding: 18px;
+  }
+
+  .money-page .money-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 16px;
+  }
+
+  .money-page .money-form label {
+    min-width: 0;
+  }
+
+  .money-page .money-form button {
+    grid-column: 1 / -1;
+  }
+
+  .money-page .month-navigation {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .money-page .month-navigation h2 {
+    font-size: 18px;
+  }
+
+  .money-page .month-navigation button {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .money-page .expense-summary h2 {
+    font-size: 26px;
+  }
+
+  .money-page .expense-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .money-page .expense-row span:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .money-page .expense-row span:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+}
