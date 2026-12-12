@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { collection, query, where, orderBy, getDocs } from "firebase/firestore";
 import { db, auth } from "../../firebase";
@@ -32,8 +32,9 @@ export default function HomePage(props) {
   const [year, setYear] = useState(today.getFullYear());
   const [month, setMonth] = useState(today.getMonth() + 1);
 
-  // Firestore から取得した予定一覧
+  // Firestore から取得した予定一覧と推し一覧
   const [events, setEvents] = useState([]);
+  const [oshis, setOshis] = useState([]);
 
   // 選択中の日付（初期値は今日）
   const [selectedDate, setSelectedDate] = useState(todayStr);
@@ -56,11 +57,25 @@ export default function HomePage(props) {
     setEvents(list);
   };
 
-  // 画面表示時にログインユーザーを確認して予定を取得
+  // 自分の推し一覧を取得する
+  const getOshis = async (uid) => {
+    const q = query(collection(db, "oshis"), where("uid", "==", uid));
+
+    const snapshot = await getDocs(q);
+    const list = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+
+    setOshis(list);
+  };
+
+  // 画面表示時にログインユーザーを確認して予定と推しを取得
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         getEvents(user.uid);
+        getOshis(user.uid);
       }
     });
     return () => unsubscribe();
@@ -106,52 +121,38 @@ export default function HomePage(props) {
   const getDayTextColor = (dayOfWeekIndex) => {
     if (dayOfWeekIndex === 0) return "#e11d48";
     if (dayOfWeekIndex === 6) return "#2563eb";
-    return "#1f2937";
+    return "#654f75";
   };
 
   return (
-    <div style={{ maxWidth: "600px", margin: "0 auto", padding: "16px" }}>
-      <p>{props.user.displayName} さん</p>
-      <button onClick={logout}>ログアウト</button>
+    <div className="home">
+      {/* ヘッダー：ユーザー名・ページリンク・ログアウト */}
+      <div className="home-header">
+        <p className="home-user">{props.user.displayName} さん</p>
+        <div className="home-nav">
+          <Link to="/oshis">推し</Link>
+          <Link to="/money">支出</Link>
+          <button onClick={logout}>ログアウト</button>
+        </div>
+      </div>
 
       {/* 年月と月の切り替えボタン */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "12px",
-        }}
-      >
+      <div className="home-month-nav">
         <button onClick={handlePrevMonth}>前の月</button>
-        <h2 style={{ margin: 0 }}>
+        <h2>
           {year}年{month}月
         </h2>
         <button onClick={handleNextMonth}>次の月</button>
       </div>
 
       {/* カレンダー本体（日曜始まり7列） */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(7, 1fr)",
-          borderTop: "1px solid #d1d5db",
-          borderLeft: "1px solid #d1d5db",
-        }}
-      >
+      <div className="home-calendar">
         {/* 曜日ヘッダー */}
         {weekdays.map((day, idx) => (
           <div
             key={day}
-            style={{
-              textAlign: "center",
-              fontWeight: "bold",
-              padding: "8px 0",
-              borderRight: "1px solid #d1d5db",
-              borderBottom: "1px solid #d1d5db",
-              backgroundColor: "#f9fafb",
-              color: getDayTextColor(idx),
-            }}
+            className="home-weekday"
+            style={{ color: getDayTextColor(idx) }}
           >
             {day}
           </div>
@@ -163,17 +164,7 @@ export default function HomePage(props) {
 
           // 1日より前の空白マス
           if (!day) {
-            return (
-              <div
-                key={index}
-                style={{
-                  aspectRatio: "1 / 1",
-                  borderRight: "1px solid #d1d5db",
-                  borderBottom: "1px solid #d1d5db",
-                  backgroundColor: "#f9fafb",
-                }}
-              />
-            );
+            return <div key={index} className="home-day-empty" />;
           }
 
           const dateStr = formatDate(year, month, day);
@@ -181,30 +172,20 @@ export default function HomePage(props) {
           const isToday = dateStr === todayStr;
           const isSelected = dateStr === selectedDate;
 
-          // マスの背景色（選択中：水色 / 今日：淡い黄色 / 通常：白）
+          // マスの背景色（選択中：淡いピンク / 今日：淡い黄色 / 通常：白）
           let bgColor = "#ffffff";
           if (isSelected) {
-            bgColor = "#e0f2fe";
+            bgColor = "#ffe0ef";
           } else if (isToday) {
-            bgColor = "#fef9c3";
+            bgColor = "#fff0c7";
           }
 
           return (
             <div
               key={index}
+              className="home-day"
               onClick={() => setSelectedDate(dateStr)}
-              style={{
-                aspectRatio: "1 / 1",
-                borderRight: "1px solid #d1d5db",
-                borderBottom: "1px solid #d1d5db",
-                padding: "4px",
-                cursor: "pointer",
-                backgroundColor: bgColor,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                boxSizing: "border-box",
-              }}
+              style={{ backgroundColor: bgColor }}
             >
               {/* 日付の数字 */}
               <div
@@ -217,31 +198,23 @@ export default function HomePage(props) {
               </div>
 
               {/* 予定がある日の丸い枠（最大3つ＋超過分は +数字） */}
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  gap: "3px",
-                  marginTop: "4px",
-                  flexWrap: "wrap",
-                }}
-              >
-                {dayEvents.slice(0, 3).map((event) => (
-                  <span
-                    key={event.id}
-                    style={{
-                      display: "inline-block",
-                      width: "14px",
-                      height: "14px",
-                      borderRadius: "50%",
-                      border: `2px solid ${getTypeColor(event.type)}`,
-                      boxSizing: "border-box",
-                    }}
-                  />
-                ))}
+              <div className="home-day-events">
+                {dayEvents.slice(0, 3).map((event) => {
+                  const oshi = oshis.find((o) => o.id === event.oshiId);
+                  return (
+                    <span
+                      key={event.id}
+                      className="home-day-event-dot"
+                      style={{
+                        border: `2px solid ${getTypeColor(event.type)}`,
+                      }}
+                    >
+                      {oshi ? oshi.icon : null}
+                    </span>
+                  );
+                })}
                 {dayEvents.length > 3 && (
-                  <span style={{ fontSize: "11px", fontWeight: "bold" }}>
+                  <span className="home-day-event-more">
                     +{dayEvents.length - 3}
                   </span>
                 )}
@@ -252,52 +225,42 @@ export default function HomePage(props) {
       </div>
 
       {/* 選択した日の予定一覧と「予定を追加」ボタン */}
-      <div style={{ marginTop: "20px" }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "12px",
-          }}
-        >
-          <h3 style={{ margin: 0 }}>{selectedDate} の予定</h3>
-          <button onClick={() => navigate("/events/new")}>予定を追加</button>
+      <div className="home-selected-section">
+        <div className="home-selected-header">
+          <h3>{selectedDate} の予定</h3>
+          <button
+            className="home-add-button"
+            onClick={() => navigate("/events/new")}
+          >
+            予定を追加
+          </button>
         </div>
 
         {selectedEvents.length === 0 ? (
-          <p style={{ color: "#6b7280" }}>予定はありません</p>
+          <p className="home-empty-message">予定はありません</p>
         ) : (
-          <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-            {selectedEvents.map((event) => (
-              <li
-                key={event.id}
-                onClick={() => navigate(`/events/${event.id}`)}
-                style={{
-                  padding: "12px",
-                  marginBottom: "8px",
-                  border: "1px solid #d1d5db",
-                  borderRadius: "8px",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
-              >
-                <span
-                  style={{
-                    display: "inline-block",
-                    width: "12px",
-                    height: "12px",
-                    borderRadius: "50%",
-                    border: `2px solid ${getTypeColor(event.type)}`,
-                    flexShrink: 0,
-                  }}
-                />
-                {event.time && <strong>{event.time}</strong>}
-                <span>{event.title}</span>
-              </li>
-            ))}
+          <ul className="home-event-list">
+            {selectedEvents.map((event) => {
+              const oshi = oshis.find((o) => o.id === event.oshiId);
+              return (
+                <li
+                  key={event.id}
+                  className="home-event-item"
+                  onClick={() => navigate(`/events/${event.id}`)}
+                >
+                  <span
+                    className="home-event-dot"
+                    style={{
+                      border: `2px solid ${getTypeColor(event.type)}`,
+                    }}
+                  >
+                    {oshi ? oshi.icon : null}
+                  </span>
+                  {event.time && <strong>{event.time}</strong>}
+                  <span>{event.title}</span>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>
