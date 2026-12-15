@@ -25,6 +25,7 @@ function MoneyPage() {
   const [month, setMonth] = useState(new Date().getMonth() + 1);
   const [expenses, setExpenses] = useState([]);
   const [editingId, setEditingId] = useState("");
+  const [saving, setSaving] = useState(false);
 
   async function getExpenses() {
     if (!auth.currentUser) {
@@ -62,27 +63,37 @@ function MoneyPage() {
       return;
     }
 
-    if (editingId !== "") {
-      await updateDoc(doc(db, "expenses", editingId), {
-        date: date,
-        amount: Number(amount),
-        category: category,
-        item: item,
-      });
-    } else {
-      await addDoc(collection(db, "expenses"), {
-        uid: auth.currentUser.uid,
-        date: date,
-        amount: Number(amount),
-        category: category,
-        item: item,
-        createdAt: Date.now(),
-      });
+    // 保存が終わるまでボタンを押せなくする（連打で支出が 2 件できるのを防ぐ）
+    setSaving(true);
+
+    try {
+      if (editingId !== "") {
+        await updateDoc(doc(db, "expenses", editingId), {
+          date: date,
+          amount: Number(amount),
+          category: category,
+          item: item,
+        });
+      } else {
+        await addDoc(collection(db, "expenses"), {
+          uid: auth.currentUser.uid,
+          date: date,
+          amount: Number(amount),
+          category: category,
+          item: item,
+          createdAt: Date.now(),
+        });
+      }
+
+      cancelEdit();
+
+      await getExpenses();
+    } catch (error) {
+      console.error(error);
+      alert("支出の保存に失敗しました");
+    } finally {
+      setSaving(false);
     }
-
-    cancelEdit();
-
-    await getExpenses();
   }
 
   async function deleteExpense(id) {
@@ -90,9 +101,14 @@ function MoneyPage() {
       return;
     }
 
-    await deleteDoc(doc(db, "expenses", id));
+    try {
+      await deleteDoc(doc(db, "expenses", id));
 
-    await getExpenses();
+      await getExpenses();
+    } catch (error) {
+      console.error(error);
+      alert("支出の削除に失敗しました");
+    }
   }
 
   function editExpense(expense) {
@@ -204,8 +220,12 @@ function MoneyPage() {
           />
         </label>
 
-        <button className="money-save" onClick={saveExpense}>
-          {editingId === "" ? "登録" : "保存"}
+        <button
+          className="money-save"
+          onClick={saveExpense}
+          disabled={saving}
+        >
+          {saving ? "保存中..." : editingId === "" ? "登録" : "保存"}
         </button>
 
         {editingId !== "" && <button onClick={cancelEdit}>キャンセル</button>}

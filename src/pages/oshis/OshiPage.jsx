@@ -30,6 +30,7 @@ function OshiPage() {
   const [iconUrl, setIconUrl] = useState("");
   const [iconPath, setIconPath] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   async function uploadIcon(e) {
     const file = e.target.files[0];
@@ -99,36 +100,46 @@ function OshiPage() {
       return;
     }
 
-    if (editingId !== "") {
-      const oldOshi = oshis.find((oshi) => oshi.id === editingId);
+    // 保存が終わるまでボタンを押せなくする（連打で推しが 2 人できるのを防ぐ）
+    setSaving(true);
 
-      await updateDoc(doc(db, "oshis", editingId), {
-        name: name,
-        icon: icon,
-        iconUrl: iconUrl,
-        iconPath: iconPath,
-      });
+    try {
+      if (editingId !== "") {
+        const oldOshi = oshis.find((oshi) => oshi.id === editingId);
 
-      if (oldOshi?.iconPath && oldOshi.iconPath !== iconPath) {
-        await deleteObject(ref(storage, oldOshi.iconPath));
+        await updateDoc(doc(db, "oshis", editingId), {
+          name: name,
+          icon: icon,
+          iconUrl: iconUrl,
+          iconPath: iconPath,
+        });
+
+        if (oldOshi?.iconPath && oldOshi.iconPath !== iconPath) {
+          await deleteObject(ref(storage, oldOshi.iconPath));
+        }
+      } else {
+        await addDoc(collection(db, "oshis"), {
+          uid: auth.currentUser.uid,
+          name: name,
+          icon: icon,
+          iconUrl: iconUrl,
+          iconPath: iconPath,
+          createdAt: Date.now(),
+        });
       }
-    } else {
-      await addDoc(collection(db, "oshis"), {
-        uid: auth.currentUser.uid,
-        name: name,
-        icon: icon,
-        iconUrl: iconUrl,
-        iconPath: iconPath,
-        createdAt: Date.now(),
-      });
-    }
 
-    setName("");
-    setIcon("");
-    setEditingId("");
-    setIconUrl("");
-    setIconPath("");
-    await getOshis();
+      setName("");
+      setIcon("");
+      setEditingId("");
+      setIconUrl("");
+      setIconPath("");
+      await getOshis();
+    } catch (error) {
+      console.error(error);
+      alert("推しの保存に失敗しました");
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function deleteOshi(oshi) {
@@ -136,13 +147,18 @@ function OshiPage() {
       return;
     }
 
-    await deleteDoc(doc(db, "oshis", oshi.id));
+    try {
+      await deleteDoc(doc(db, "oshis", oshi.id));
 
-    if (oshi.iconPath) {
-      await deleteObject(ref(storage, oshi.iconPath));
+      if (oshi.iconPath) {
+        await deleteObject(ref(storage, oshi.iconPath));
+      }
+
+      await getOshis();
+    } catch (error) {
+      console.error(error);
+      alert("推しの削除に失敗しました");
     }
-
-    await getOshis();
   }
 
   function editOshi(oshi) {
@@ -212,7 +228,9 @@ function OshiPage() {
           </div>
         )}
 
-        <button onClick={saveOshi}>{editingId !== "" ? "保存" : "登録"}</button>
+        <button onClick={saveOshi} disabled={saving || uploading}>
+          {saving ? "保存中..." : editingId !== "" ? "保存" : "登録"}
+        </button>
 
         {editingId !== "" && <button onClick={cancelEdit}>キャンセル</button>}
       </div>

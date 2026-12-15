@@ -136,3 +136,43 @@
   color: #cb4167;
   background-color: #ffe5ec;
 }
+
+/* 保存中・アップロード中 */
+.oshi-form button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* スマホ画面への対応 */
+@media (max-width: 600px) {
+  .oshi-page {
+    margin: 12px 0;
+    padding: 20px 12px;
+    border-radius: 20px;
+  }
+
+  .oshi-page h1 {
+    font-size: 22px;
+  }
+
+  .oshi-form label,
+  .oshi-form input {
+    width: 100%;
+  }
+
+  .oshi-row {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .oshi-row button {
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+
+  .oshi-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+  }
+}

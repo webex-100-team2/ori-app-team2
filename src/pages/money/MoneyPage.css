@@ -122,6 +122,12 @@
   color: white;
 }
 
+/* 保存中 */
+.money-page .money-form button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
 /* キャンセルボタン */
 .money-page .money-form button + button {
   background: #e8dfff;
