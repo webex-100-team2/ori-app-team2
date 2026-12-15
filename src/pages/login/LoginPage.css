@@ -13,6 +13,11 @@
   font-family: "Noto Sans JP", sans-serif;
 }
 
+/* ブラウザが最初からつける余白を消す（まわりに白いフチが出るため） */
+body:has(.login-page) {
+  margin: 0;
+}
+
 /* 中央の白いカード */
 .login-page::before {
   content: "";
