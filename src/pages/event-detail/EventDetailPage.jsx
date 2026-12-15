@@ -28,6 +28,7 @@ function EventDetailPage() {
   const navigate = useNavigate();
   const [event, setEvent] = useState(null);
   const [oshi, setOshi] = useState(null);
+  const [notFound, setNotFound] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [photos, setPhotos] = useState([]);
 
@@ -111,6 +112,8 @@ function EventDetailPage() {
           setOshi(oshiSnapshot.data());
         }
       }
+    } else {
+      setNotFound(true);
     }
   }
 
@@ -118,6 +121,17 @@ function EventDetailPage() {
     getEvent();
     getPhotos();
   }, [id]);
+
+  if (notFound) {
+    return (
+      <div className="event-detail">
+        <p>予定が見つかりません</p>
+        <p>
+          <Link to="/">カレンダーに戻る</Link>
+        </p>
+      </div>
+    );
+  }
 
   if (event === null) {
     return <div>読み込み中...</div>;
