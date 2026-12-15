@@ -115,61 +115,9 @@
   color: #b2a2c0;
 }
 
-/* 日程切り替えボタン */
-
-.event-form .event-date-field button {
-  padding: 10px 22px;
-  margin: 0 8px 12px 0;
-  background: #f5effb;
-  border: 1.5px solid #dfd2ed;
-  border-radius: 25px;
-  color: #79528e;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-/* 選択中のボタン */
-
-.event-form .event-date-field button.selected,
-.event-form .event-date-field button.active {
-  background: #a17acb;
-  border-color: #a17acb;
-  color: #ffffff;
-  box-shadow: 0 3px 8px rgba(161, 122, 203, 0.2);
-}
-
-/* マウスを重ねたとき */
-
-.event-form .event-date-field button:hover {
-  border-color: #df83b5;
-  transform: translateY(-2px);
-}
-
-/* 日付入力欄の余白 */
-
-.event-form .event-date-field input[type="date"] {
-  margin-bottom: 12px;
-}
-
 /* =========================
-   開始日・終了日
+   日付・時間
 ========================= */
-
-.event-form .event-date-field {
-  min-width: 0;
-}
-
-.event-form .event-date-row,
-.event-form .date-range,
-.event-form .date-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  align-items: end;
-}
 
 .event-form input[type="date"],
 .event-form input[type="time"] {
@@ -405,13 +353,5 @@
   .event-form .form-buttons button {
     padding: 12px;
     font-size: 13px;
-  }
-}
-
-@media (max-width: 420px) {
-  .event-form .event-date-row,
-  .event-form .date-range,
-  .event-form .date-fields {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

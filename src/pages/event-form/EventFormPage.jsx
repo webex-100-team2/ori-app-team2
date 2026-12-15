@@ -22,8 +22,6 @@ function EventFormPage() {
 
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
-  const [endDate, setEndDate] = useState("");
-  const [isMultiDay, setIsMultiDay] = useState(false);
   const [time, setTime] = useState("");
   const [place, setPlace] = useState("");
   const [type, setType] = useState("ライブ・イベント");
@@ -50,8 +48,6 @@ function EventFormPage() {
       })),
     );
   }
-
-  console.log(oshis);
 
   useEffect(() => {
     getOshis();
@@ -131,48 +127,13 @@ function EventFormPage() {
           />
         </div>
 
-        <div className="event-date-field">
-          <label>日程</label>
-
-          <div className="date-mode">
-            <button
-              type="button"
-              className={!isMultiDay ? "selected" : ""}
-              onClick={() => {
-                setIsMultiDay(false);
-                setEndDate("");
-              }}
-            >
-              1日のみ
-            </button>
-
-            <button
-              type="button"
-              className={isMultiDay ? "selected" : ""}
-              onClick={() => setIsMultiDay(true)}
-            >
-              複数日
-            </button>
-          </div>
-
-          <label>{isMultiDay ? "開始日" : "日付"}</label>
+        <div>
+          <label>日付</label>
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
           />
-
-          {isMultiDay && (
-            <div className="end-date">
-              <label>終了日</label>
-              <input
-                type="date"
-                value={endDate}
-                min={date}
-                onChange={(e) => setEndDate(e.target.value)}
-              />
-            </div>
-          )}
         </div>
 
         <div>
