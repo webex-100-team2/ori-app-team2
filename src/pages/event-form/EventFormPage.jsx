@@ -5,10 +5,15 @@ import {
   collection,
   doc,
   getDoc,
+  getDocs,
+  orderBy,
+  query,
   updateDoc,
+  where,
 } from "firebase/firestore";
 import { auth, db } from "../../firebase";
 import { EVENT_TYPES, TICKET_STATUSES } from "../../eventTypes.js";
+import OshiIcon from "../../components/OshiIcon";
 import "./EventFormPage.css";
 
 function EventFormPage() {
@@ -22,6 +27,29 @@ function EventFormPage() {
   const [type, setType] = useState("ライブ・イベント");
   const [ticket, setTicket] = useState("");
   const [memo, setMemo] = useState("");
+  const [oshiId, setOshiId] = useState("");
+  const [oshis, setOshis] = useState([]);
+
+  const getOshis = async () => {
+    if (!auth.currentUser) return;
+
+    const q = query(
+      collection(db, "oshis"),
+      where("uid", "==", auth.currentUser.uid),
+      orderBy("createdAt", "asc"),
+    );
+
+    const snapshot = await getDocs(q);
+    const list = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+    setOshis(list);
+  };
+
+  useEffect(() => {
+    getOshis();
+  }, []);
 
   useEffect(() => {
     if (!id) return;
@@ -39,6 +67,7 @@ function EventFormPage() {
         setType(data.type || "ライブ・イベント");
         setTicket(data.ticket || "");
         setMemo(data.memo || "");
+        setOshiId(data.oshiId || "");
       }
     };
 
@@ -63,6 +92,7 @@ function EventFormPage() {
         type,
         ticket,
         memo,
+        oshiId,
       });
       navigate(`/events/${id}`);
     } else {
@@ -75,7 +105,7 @@ function EventFormPage() {
         type,
         ticket,
         memo,
-        oshiId: "",
+        oshiId,
         createdAt: Date.now(),
       });
       navigate("/");
@@ -151,6 +181,41 @@ function EventFormPage() {
               </option>
             ))}
           </select>
+        </div>
+
+        <div>
+          <label>推し</label>
+          {oshis.length === 0 ? (
+            <p className="oshi-empty">推しが登録されていません</p>
+          ) : (
+            <div className="oshi-buttons">
+              <button
+                type="button"
+                className={
+                  oshiId === "" ? "oshi-button selected" : "oshi-button"
+                }
+                onClick={() => setOshiId("")}
+              >
+                <span className="oshi-button-icon" />
+                <span className="oshi-button-name">なし</span>
+              </button>
+              {oshis.map((oshi) => (
+                <button
+                  key={oshi.id}
+                  type="button"
+                  className={
+                    oshiId === oshi.id ? "oshi-button selected" : "oshi-button"
+                  }
+                  onClick={() => setOshiId(oshi.id)}
+                >
+                  <span className="oshi-button-icon">
+                    <OshiIcon oshi={oshi} />
+                  </span>
+                  <span className="oshi-button-name">{oshi.name}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="form-buttons">
