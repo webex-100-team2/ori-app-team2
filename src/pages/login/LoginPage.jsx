@@ -8,7 +8,7 @@ function LoginPage() {
   };
 
   return (
-    <div>
+    <div className="login-page">
       <h1>推し活カレンダー</h1>
       <button onClick={login}>Google でログイン</button>
     </div>

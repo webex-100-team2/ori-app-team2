@@ -1,39 +1,258 @@
+/* ページ全体 */
 .event-detail {
   max-width: 600px;
-  margin: 0 auto;
-  padding: 24px;
+  margin: 24px auto;
+  padding: 28px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 2px solid #e8dcfa;
+  border-radius: 24px;
+  box-shadow: 0 6px 24px rgba(150, 120, 200, 0.12);
+  color: #59496e;
 }
 
+/* イベントタイトル */
 .event-detail h1 {
   font-size: 28px;
+  font-weight: 800;
+  color: #7753b0;
+  margin-top: 18px;
   margin-bottom: 12px;
+  overflow-wrap: anywhere;
 }
 
+/* 基本の文章 */
 .event-detail p {
-  margin: 6px 0;
+  margin: 8px 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
+/* 推しの名前 */
+.event-detail > div:first-child:not(.photo-section):not(.event-actions) {
+  color: #9471c4;
+  font-weight: bold;
+}
+
+/* イベントの種類 */
+.event-detail > span {
+  display: inline-block;
+  background-color: #fce3ef;
+  color: #bc6495;
+  border-radius: 20px !important;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+/* 場所・チケット・メモの共通設定 */
+.event-detail > div:has(> .event-detail-label):not(.photo-section) {
+  padding: 14px 18px;
+  margin-top: 16px;
+  border-radius: 16px;
+  background-color: #f4edff;
+}
+
+/* 場所・チケット・メモの色分け */
+.event-detail
+  > div:has(> .event-detail-label):not(.photo-section):nth-child(3n) {
+  background-color: #e9f7ff;
+}
+
+.event-detail
+  > div:has(> .event-detail-label):not(.photo-section):nth-child(3n + 1) {
+  background-color: #fff0f7;
+}
+
+/* 各項目の見出し */
 .event-detail .event-detail-label {
-  color: #9ca3af;
-  font-size: 12px;
-  margin-top: 20px;
+  color: #9471c4;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 0;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
 }
 
-.event-actions {
+/* 写真エリア */
+.event-detail .photo-section {
+  margin-top: 28px;
+  margin-bottom: 24px;
+  padding-top: 20px;
+  border-top: 2px dashed #e5d8f8;
+}
+
+.event-detail .photo-section .event-detail-label {
+  font-size: 16px;
+  color: #9471c4;
+  margin-bottom: 14px;
+}
+
+/* 写真を追加するボタン */
+.event-detail .photo-add-button {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #d9efff;
+  color: #5083a6;
+  border: 1px solid #bde5fa;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.event-detail .photo-add-button:hover {
+  background-color: #bde5fa;
+  transform: translateY(-2px);
+}
+
+.event-detail .photo-add-button:has(input:disabled) {
+  opacity: 0.5;
+  cursor: wait;
+  transform: none;
+}
+
+/* ファイル選択欄を隠す */
+.event-detail .photo-add-button input {
+  display: none;
+}
+
+/* 写真を3列に並べる */
+.event-detail .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* 写真のカード */
+.event-detail .photo-item {
+  min-width: 0;
+  padding: 6px;
+  background-color: #eee3ff;
+  border-radius: 14px;
+  text-align: center;
+}
+
+/* 写真のカードを3色にする */
+.event-detail .photo-item:nth-child(3n + 2) {
+  background-color: #d9efff;
+}
+
+.event-detail .photo-item:nth-child(3n) {
+  background-color: #fce3ef;
+}
+
+/* 写真 */
+.event-detail .photo-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.event-detail .photo-item img:hover {
+  opacity: 0.85;
+}
+
+/* 写真の削除ボタン */
+.event-detail .photo-item button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px;
+  border: none;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.6);
+  color: #997fae;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.event-detail .photo-item button:hover {
+  background-color: #ffffff;
+  color: #7753b0;
+}
+
+/* 編集・削除ボタンの配置 */
+.event-detail .event-actions {
   display: flex;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 28px;
   margin-bottom: 20px;
 }
 
-.event-actions button {
-  padding: 8px 20px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background-color: white;
+/* 編集ボタン */
+.event-detail .event-actions button {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: #a78bda;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
   cursor: pointer;
+  transition: 0.2s;
 }
 
-.event-actions .delete-button {
-  color: #ef4444;
+.event-detail .event-actions button:hover {
+  background-color: #9471c4;
+  transform: translateY(-2px);
+}
+
+/* イベント削除ボタン */
+.event-detail .event-actions .delete-button {
+  background-color: #f8cce2;
+  color: #a95886;
+}
+
+.event-detail .event-actions .delete-button:hover {
+  background-color: #f3b5d5;
+}
+
+/* カレンダーに戻る */
+.event-detail > p:last-child {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.event-detail > p:last-child a {
+  color: #9471c4;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.event-detail > p:last-child a:hover {
+  text-decoration: underline;
+}
+
+/* イベント詳細ページの外側の背景 */
+body:has(.event-detail) {
+  background-color: #eee5fc;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  .event-detail {
+    margin: 16px 12px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .event-detail h1 {
+    font-size: 24px;
+  }
+
+  .event-detail .photo-grid {
+    gap: 8px;
+  }
+
+  .event-detail .photo-item {
+    padding: 4px;
+  }
 }
