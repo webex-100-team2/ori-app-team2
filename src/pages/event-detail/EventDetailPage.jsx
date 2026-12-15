@@ -123,8 +123,16 @@ function EventDetailPage() {
     return <div>読み込み中...</div>;
   }
 
-  const [year, month, day] = event.date.split("-");
-  const formattedDate = `${year}年${Number(month)}月${Number(day)}日`;
+  const formatDate = (date) => {
+    const [year, month, day] = date.split("-");
+    return `${year}年${Number(month)}月${Number(day)}日`;
+  };
+
+  const formattedDate =
+    event.endDate && event.endDate !== event.date
+      ? `${formatDate(event.date)} 〜 ${formatDate(event.endDate)}`
+      : formatDate(event.date);
+
   async function deleteEvent() {
     const confirmed = window.confirm("この予定を削除しますか？");
 

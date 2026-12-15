@@ -116,7 +116,11 @@ export default function HomePage(props) {
   }
 
   // 選択中の日付の予定一覧
-  const selectedEvents = events.filter((event) => event.date === selectedDate);
+  const selectedEvents = events.filter(
+    (event) =>
+      event.date <= selectedDate &&
+      selectedDate <= (event.endDate || event.date),
+  );
 
   // 曜日に応じた文字色（0:日曜=赤, 6:土曜=青）
   const getDayTextColor = (dayOfWeekIndex) => {
@@ -169,7 +173,10 @@ export default function HomePage(props) {
           }
 
           const dateStr = formatDate(year, month, day);
-          const dayEvents = events.filter((event) => event.date === dateStr);
+          const dayEvents = events.filter(
+            (event) =>
+              event.date <= dateStr && dateStr <= (event.endDate || event.date),
+          );
           const isToday = dateStr === todayStr;
           const isSelected = dateStr === selectedDate;
 
