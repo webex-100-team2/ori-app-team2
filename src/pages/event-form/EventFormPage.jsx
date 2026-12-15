@@ -29,6 +29,7 @@ function EventFormPage() {
   const [memo, setMemo] = useState("");
   const [oshis, setOshis] = useState([]);
   const [oshiId, setOshiId] = useState("");
+  const [saving, setSaving] = useState(false);
 
   async function getOshis() {
     if (!auth.currentUser) return;
@@ -84,33 +85,42 @@ function EventFormPage() {
       return;
     }
 
-    if (id) {
-      const docRef = doc(db, "events", id);
-      await updateDoc(docRef, {
-        title,
-        date,
-        time,
-        place,
-        type,
-        ticket,
-        memo,
-        oshiId,
-      });
-      navigate(`/events/${id}`);
-    } else {
-      await addDoc(collection(db, "events"), {
-        uid: auth.currentUser ? auth.currentUser.uid : "",
-        title,
-        date,
-        time,
-        place,
-        type,
-        ticket,
-        memo,
-        oshiId: oshiId,
-        createdAt: Date.now(),
-      });
-      navigate("/");
+    // 保存が終わるまでボタンを押せなくする（連打で予定が 2 件できるのを防ぐ）
+    setSaving(true);
+
+    try {
+      if (id) {
+        const docRef = doc(db, "events", id);
+        await updateDoc(docRef, {
+          title,
+          date,
+          time,
+          place,
+          type,
+          ticket,
+          memo,
+          oshiId,
+        });
+        navigate(`/events/${id}`);
+      } else {
+        await addDoc(collection(db, "events"), {
+          uid: auth.currentUser ? auth.currentUser.uid : "",
+          title,
+          date,
+          time,
+          place,
+          type,
+          ticket,
+          memo,
+          oshiId: oshiId,
+          createdAt: Date.now(),
+        });
+        navigate("/");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("予定の保存に失敗しました");
+      setSaving(false);
     }
   };
 
@@ -213,7 +223,9 @@ function EventFormPage() {
         </div>
 
         <div className="form-buttons">
-          <button type="submit">保存</button>
+          <button type="submit" disabled={saving}>
+            {saving ? "保存中..." : "保存"}
+          </button>
           <button type="button" onClick={() => navigate(-1)}>
             キャンセル
           </button>

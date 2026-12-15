@@ -295,6 +295,14 @@
   transform: translateY(-2px);
 }
 
+/* 保存中 */
+
+.event-form .form-buttons button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: wait;
+  transform: none;
+}
+
 /* キャンセルボタン */
 
 .event-form .form-buttons button[type="button"] {
