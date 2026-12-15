@@ -1,0 +1,115 @@
+/* ログイン画面全体 */
+.login-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 24px;
+  background: linear-gradient(135deg, #f9dce9 0%, #e5dcfa 50%, #d5effa 100%);
+  position: relative;
+  isolation: isolate;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+/* 中央の白いカード */
+.login-page::before {
+  content: "";
+  position: absolute;
+  width: min(420px, calc(100% - 40px));
+  height: 350px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 48px rgba(100, 75, 150, 0.1);
+  border: 1px solid #e5ddef;
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(90, 65, 130, 0.08);
+  z-index: -1;
+}
+
+/* カード下部の英字 */
+.login-page::after {
+  content: "MAKE EVERY MOMENT SPECIAL";
+  position: absolute;
+  top: calc(50% + 140px);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a99bb8;
+  pointer-events: none;
+}
+
+/* タイトル */
+.login-page h1 {
+  color: #443653;
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-align: center;
+  margin: 0 0 32px;
+}
+
+/* タイトル上部の英字と3色ライン */
+.login-page h1::before {
+  content: "OSHI LIFE";
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px;
+  padding-top: 18px;
+  border-top: 3px solid #b49bdf;
+  box-shadow:
+    0 -3px 0 #efb7d3,
+    0 -6px 0 #a8d9ec;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  color: #9383ad;
+}
+
+/* サブタイトル */
+.login-page h1::after {
+  content: "好きな瞬間を、ひとつずつ。";
+  display: block;
+  margin-top: 12px;
+  color: #96899f;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+/* Googleログインボタン */
+.login-page button {
+  width: 300px;
+  max-width: 85%;
+  padding: 15px 20px;
+  background: #faf8ff;
+  border: 1px solid #d9cbea;
+  border-radius: 12px;
+  color: #65517e;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* ホバー時 */
+.login-page button:hover {
+  background: #eaf6fc;
+  border-color: #a8d9ec;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(90, 65, 130, 0.08);
+}
+
+/* クリック時 */
+.login-page button:active {
+  background: #fcebf4;
+  border-color: #efb7d3;
+  transform: translateY(0);
+}
+
+.login-page button:focus-visible {
+  outline: 2px solid #b49bdf;
+  outline-offset: 4px;
+}

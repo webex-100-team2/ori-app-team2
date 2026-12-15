@@ -1,8 +1,26 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router";
-import { doc, getDoc, deleteDoc } from "firebase/firestore";
-import { db } from "../../firebase";
+import {
+  doc,
+  getDoc,
+  deleteDoc,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  where,
+  orderBy,
+} from "firebase/firestore";
+import { db, auth, storage } from "../../firebase";
+import {
+  ref,
+  uploadBytes,
+  getDownloadURL,
+  deleteObject,
+} from "firebase/storage";
+import { resizeImage } from "../../resizeImage";
 import { getTypeColor } from "../../eventTypes";
+import OshiIcon from "../../components/OshiIcon";
 import "./EventDetailPage.css";
 
 function EventDetailPage() {
@@ -10,6 +28,73 @@ function EventDetailPage() {
   const navigate = useNavigate();
   const [event, setEvent] = useState(null);
   const [oshi, setOshi] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [photos, setPhotos] = useState([]);
+
+  async function deletePhoto(photo) {
+    if (!window.confirm("この写真を削除しますか？")) {
+      return;
+    }
+
+    try {
+      await deleteObject(ref(storage, photo.path));
+      await deleteDoc(doc(db, "photos", photo.id));
+      await getPhotos();
+    } catch (error) {
+      console.error(error);
+      alert("写真の削除に失敗しました");
+    }
+  }
+
+  async function getPhotos() {
+    const q = query(
+      collection(db, "photos"),
+      where("uid", "==", auth.currentUser.uid),
+      where("eventId", "==", id),
+      orderBy("createdAt", "asc"),
+    );
+
+    const snapshot = await getDocs(q);
+
+    setPhotos(
+      snapshot.docs.map((doc) => ({
+        ...doc.data(),
+        id: doc.id,
+      })),
+    );
+  }
+
+  async function addPhoto(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setUploading(true);
+
+    try {
+      const blob = await resizeImage(file, 1600);
+      const uid = auth.currentUser.uid;
+      const path = `users/${uid}/photos/${crypto.randomUUID()}.jpg`;
+
+      await uploadBytes(ref(storage, path), blob);
+      const url = await getDownloadURL(ref(storage, path));
+
+      await addDoc(collection(db, "photos"), {
+        uid: uid,
+        eventId: id,
+        url: url,
+        path: path,
+        createdAt: Date.now(),
+      });
+      await getPhotos();
+    } catch (error) {
+      console.error(error);
+      alert("写真のアップロードに失敗しました");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
+  }
+
   async function getEvent() {
     setOshi(null);
 
@@ -31,6 +116,7 @@ function EventDetailPage() {
 
   useEffect(() => {
     getEvent();
+    getPhotos();
   }, [id]);
 
   if (event === null) {
@@ -41,7 +127,13 @@ function EventDetailPage() {
   const formattedDate = `${year}年${Number(month)}月${Number(day)}日`;
   async function deleteEvent() {
     const confirmed = window.confirm("この予定を削除しますか？");
+
     if (confirmed) {
+      for (const photo of photos) {
+        await deleteObject(ref(storage, photo.path));
+        await deleteDoc(doc(db, "photos", photo.id));
+      }
+
       await deleteDoc(doc(db, "events", id));
       navigate("/");
     }
@@ -51,7 +143,7 @@ function EventDetailPage() {
     <div className="event-detail">
       {oshi !== null && (
         <div>
-          {oshi.icon} {oshi.name}
+          <OshiIcon oshi={oshi} /> {oshi.name}
         </div>
       )}
 
@@ -94,6 +186,34 @@ function EventDetailPage() {
           <p>{event.memo}</p>
         </div>
       )}
+
+      <div className="photo-section">
+        <p className="event-detail-label">写真</p>
+
+        <label className="photo-add-button">
+          写真を追加
+          <input
+            type="file"
+            accept="image/*"
+            onChange={addPhoto}
+            disabled={uploading}
+          />
+        </label>
+
+        {uploading && <p>アップロード中...</p>}
+
+        <div className="photo-grid">
+          {photos.map((photo) => (
+            <div key={photo.id} className="photo-item">
+              <a href={photo.url} target="_blank" rel="noreferrer">
+                <img src={photo.url} alt="予定の写真" />
+              </a>
+
+              <button onClick={() => deletePhoto(photo)}>削除</button>
+            </div>
+          ))}
+        </div>
+      </div>
 
       <div className="event-actions">
         <button onClick={() => navigate(`/events/${id}/edit`)}>編集</button>
