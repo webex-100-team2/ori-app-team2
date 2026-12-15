@@ -22,6 +22,8 @@ function EventFormPage() {
 
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [isMultiDay, setIsMultiDay] = useState(false);
   const [time, setTime] = useState("");
   const [place, setPlace] = useState("");
   const [type, setType] = useState("ライブ・イベント");
@@ -65,6 +67,8 @@ function EventFormPage() {
         const data = docSnap.data();
         setTitle(data.title || "");
         setDate(data.date || "");
+        setEndDate(data.endDate || "");
+        setIsMultiDay(!!data.endDate && data.endDate !== data.date);
         setTime(data.time || "");
         setPlace(data.place || "");
         setType(data.type || "ライブ・イベント");
@@ -85,6 +89,16 @@ function EventFormPage() {
       return;
     }
 
+    if (isMultiDay && !endDate) {
+      alert("終了日を入力してください");
+      return;
+    }
+
+    if (isMultiDay && endDate <= date) {
+      alert("終了日は開始日より後の日付にしてください");
+      return;
+    }
+
     // 保存が終わるまでボタンを押せなくする（連打で予定が 2 件できるのを防ぐ）
     setSaving(true);
 
@@ -94,6 +108,7 @@ function EventFormPage() {
         await updateDoc(docRef, {
           title,
           date,
+          endDate: isMultiDay ? endDate : date,
           time,
           place,
           type,
@@ -107,6 +122,7 @@ function EventFormPage() {
           uid: auth.currentUser ? auth.currentUser.uid : "",
           title,
           date,
+          endDate: isMultiDay ? endDate : date,
           time,
           place,
           type,
@@ -137,13 +153,48 @@ function EventFormPage() {
           />
         </div>
 
-        <div>
-          <label>日付</label>
+        <div className="event-date-field">
+          <label>日程</label>
+
+          <div>
+            <button
+              type="button"
+              className={!isMultiDay ? "selected" : ""}
+              onClick={() => {
+                setIsMultiDay(false);
+                setEndDate("");
+              }}
+            >
+              1日のみ
+            </button>
+
+            <button
+              type="button"
+              className={isMultiDay ? "selected" : ""}
+              onClick={() => setIsMultiDay(true)}
+            >
+              複数日
+            </button>
+          </div>
+
+          <label>{isMultiDay ? "開始日" : "日付"}</label>
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
           />
+
+          {isMultiDay && (
+            <>
+              <label>終了日</label>
+              <input
+                type="date"
+                value={endDate}
+                min={date}
+                onChange={(e) => setEndDate(e.target.value)}
+              />
+            </>
+          )}
         </div>
 
         <div>
