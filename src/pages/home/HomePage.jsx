@@ -4,6 +4,7 @@ import { onAuthStateChanged, signOut } from "firebase/auth";
 import { collection, query, where, orderBy, getDocs } from "firebase/firestore";
 import { db, auth } from "../../firebase";
 import { getTypeColor } from "../../eventTypes";
+import OshiIcon from "../../components/OshiIcon";
 import "./HomePage.css";
 
 // 年・月・日を "YYYY-MM-DD" 形式の文字列にする関数
@@ -209,7 +210,7 @@ export default function HomePage(props) {
                         border: `2px solid ${getTypeColor(event.type)}`,
                       }}
                     >
-                      {oshi ? oshi.icon : null}
+                      {oshi ? <OshiIcon oshi={oshi} /> : null}
                     </span>
                   );
                 })}
@@ -254,7 +255,7 @@ export default function HomePage(props) {
                       border: `2px solid ${getTypeColor(event.type)}`,
                     }}
                   >
-                    {oshi ? oshi.icon : null}
+                    {oshi ? <OshiIcon oshi={oshi} /> : null}
                   </span>
                   {event.time && <strong>{event.time}</strong>}
                   <span>{event.title}</span>
