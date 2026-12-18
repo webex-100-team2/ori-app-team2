@@ -14,6 +14,14 @@ const formatDate = (y, m, d) => {
   return `${y}-${mm}-${dd}`;
 };
 
+// 予定に自分のアイコンがあればそれを、なければ推しのアイコンを出す
+const getIconSource = (event, oshi) => {
+  if (event.icon || event.iconUrl) {
+    return { icon: event.icon, iconUrl: event.iconUrl, name: event.title };
+  }
+  return oshi;
+};
+
 export default function HomePage(props) {
   const navigate = useNavigate();
 
@@ -208,7 +216,10 @@ export default function HomePage(props) {
               {/* 予定がある日の丸い枠（最大3つ＋超過分は +数字） */}
               <div className="home-day-events">
                 {dayEvents.slice(0, 3).map((event) => {
-                  const oshi = oshis.find((o) => o.id === event.oshiId);
+                  const iconSource = getIconSource(
+                    event,
+                    oshis.find((o) => o.id === event.oshiId),
+                  );
                   return (
                     <span
                       key={event.id}
@@ -217,7 +228,7 @@ export default function HomePage(props) {
                         border: `2px solid ${getTypeColor(event.type)}`,
                       }}
                     >
-                      {oshi ? <OshiIcon oshi={oshi} /> : null}
+                      {iconSource ? <OshiIcon oshi={iconSource} /> : null}
                     </span>
                   );
                 })}
@@ -249,7 +260,10 @@ export default function HomePage(props) {
         ) : (
           <ul className="home-event-list">
             {selectedEvents.map((event) => {
-              const oshi = oshis.find((o) => o.id === event.oshiId);
+              const iconSource = getIconSource(
+                event,
+                oshis.find((o) => o.id === event.oshiId),
+              );
               return (
                 <li
                   key={event.id}
@@ -262,7 +276,7 @@ export default function HomePage(props) {
                       border: `2px solid ${getTypeColor(event.type)}`,
                     }}
                   >
-                    {oshi ? <OshiIcon oshi={oshi} /> : null}
+                    {iconSource ? <OshiIcon oshi={iconSource} /> : null}
                   </span>
                   {event.time && <strong>{event.time}</strong>}
                   <span>{event.title}</span>

@@ -45,6 +45,9 @@
 | `ticket` | 文字列 | チケットの状態（下の表のどれか）。チケットがない予定は `""` |
 | `memo` | 文字列 | メモ。なければ `""` |
 | `oshiId` | 文字列 | どの推しの予定か（`oshis` のドキュメントの id）。1 周目は `""` |
+| `icon` | 文字列 | 予定のアイコンの絵文字。選んでいなければ `""` |
+| `iconUrl` | 文字列 | 予定のアイコンの写真の URL。なければ `""` |
+| `iconPath` | 文字列 | その写真の、Storage での置き場所。なければ `""`。`icon` も `iconUrl` もない予定は、推しのアイコンを出す |
 | `createdAt` | 数値 | 登録した日時（`Date.now()`） |
 
 日付と時間は、`<input type="date">`・`<input type="time">` が返す文字列をそのまま保存する。日付を文字列にしておくと、カレンダーのマスの日付と `===` や `<=` で比べられる。
@@ -107,12 +110,13 @@
 
 ### 画像ファイルの置き場所（Firebase Storage）
 
-写真と推しのアイコンの画像は、Firebase Storage に置く。Firestore には、その URL と置き場所（`path`）だけを入れる。
+写真とアイコンの画像は、Firebase Storage に置く。Firestore には、その URL と置き場所（`path`）だけを入れる。
 
 | 画像 | Storage での置き場所 | 長い辺の大きさ |
 | --- | --- | --- |
 | 予定の写真 | `users/<自分の UID>/photos/<ランダムな文字>.jpg` | 1600px |
 | 推しのアイコン | `users/<自分の UID>/oshis/<ランダムな文字>.jpg` | 256px |
+| 予定のアイコン | `users/<自分の UID>/events/<ランダムな文字>.jpg` | 256px |
 
 - アップロードの前に、`src/resizeImage.js` の `resizeImage` で縮めて JPEG にする。スマホの写真はそのままだと 5MB を超えて、Storage のルールで弾かれる
 - Storage のルール（`storage.rules`）：読むのはログインしていれば誰でも。書くのは `users/<自分の UID>/` の下だけで、5MB 未満の画像だけ
