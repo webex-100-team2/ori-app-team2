@@ -164,6 +164,47 @@
   margin-bottom: 12px;
 }
 
+/* 日を選ぶカレンダー */
+
+.event-form .date-picker-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.event-form .date-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 4px;
+  text-align: center;
+  font-size: 12px;
+  /* なぞっている間に、画面がスクロールしたり文字が選択されたりしないようにする */
+  touch-action: none;
+  user-select: none;
+}
+
+.event-form .event-date-field .date-picker-nav button {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.event-form .event-date-field .date-picker-grid button {
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border-radius: 10px;
+}
+
+.event-form .event-date-field .date-picker-grid button:hover {
+  transform: none;
+}
+
+.event-form .event-date-field .date-picker-grid button.selected {
+  background: #a17acb;
+}
+
 /* チェックボックス */
 
 .event-form input[type="checkbox"] {
@@ -287,6 +328,66 @@
 .event-form p {
   color: #9b87ae;
   font-size: 13px;
+}
+
+/* =========================
+   アイコンの選択欄
+========================= */
+
+.event-form .icon-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px;
+  background: #faf7ff;
+  border: 1px solid #eee4f6;
+  border-radius: 16px;
+}
+
+.event-form .icon-options button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: #ffffff;
+  border: 2px solid #e2d5f3;
+  border-radius: 50%;
+  color: #79528e;
+  font-family: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.event-form .icon-options button:first-child {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.event-form .icon-options button:hover {
+  background: #edf6ff;
+  border-color: #b9d9f3;
+}
+
+.event-form .icon-options button.selected {
+  background: #fce7f3;
+  border-color: #df83b5;
+}
+
+.event-form .icon-photo-label {
+  margin-top: 12px;
+}
+
+.event-form .icon-photo-label input {
+  margin-top: 8px;
+}
+
+.event-form .icon-preview {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border: 3px solid #df83b5;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 /* =========================

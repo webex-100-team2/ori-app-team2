@@ -157,6 +157,10 @@ function EventDetailPage() {
       }
 
       await deleteDoc(doc(db, "events", id));
+
+      if (event.iconPath) {
+        await deleteObject(ref(storage, event.iconPath)).catch(console.error);
+      }
       navigate("/");
     }
   }
@@ -169,7 +173,20 @@ function EventDetailPage() {
         </div>
       )}
 
-      <h1>{event.title}</h1>
+      <h1>
+        {(event.icon || event.iconUrl) && (
+          <>
+            <OshiIcon
+              oshi={{
+                icon: event.icon,
+                iconUrl: event.iconUrl,
+                name: "予定のアイコン",
+              }}
+            />{" "}
+          </>
+        )}
+        {event.title}
+      </h1>
 
       <p>
         {formattedDate} {event.time}
