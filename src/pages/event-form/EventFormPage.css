@@ -1,0 +1,399 @@
+/* =========================
+   ページ全体
+========================= */
+
+.event-form-page {
+  --purple: #a17acb;
+  --dark-purple: #79528e;
+  --pink: #df83b5;
+  --light-purple: #f1ebfa;
+
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 35px 28px;
+
+  background: linear-gradient(135deg, #fce4ec 0%, #eee5fa 50%, #e0f1ff 100%);
+
+  border-radius: 28px;
+  color: #554365;
+  box-shadow: 0 5px 20px rgba(120, 85, 160, 0.1);
+}
+
+.event-form-page * {
+  box-sizing: border-box;
+}
+
+/* =========================
+   ページタイトル
+========================= */
+
+.event-form-page h1 {
+  margin: 0 0 28px;
+  text-align: center;
+  color: #79528e;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.event-form-page h1::before {
+  content: "✦";
+  color: #df83b5;
+  margin-right: 12px;
+}
+
+.event-form-page h1::after {
+  content: "✦";
+  color: #91bce5;
+  margin-left: 12px;
+}
+
+/* =========================
+   入力フォーム全体
+========================= */
+
+.event-form-page .event-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 4px 15px rgba(120, 85, 160, 0.06);
+}
+
+.event-form-page .event-form > div {
+  min-width: 0;
+}
+
+/* =========================
+   ラベル
+========================= */
+
+.event-form-page .event-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #79528e;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   入力欄
+========================= */
+
+.event-form-page .event-form input,
+.event-form-page .event-form textarea,
+.event-form-page .event-form select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  background: #fcfaff;
+  border: 1.5px solid #dfd2ed;
+  border-radius: 12px;
+  color: #554365;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.event-form-page .event-form input:focus,
+.event-form-page .event-form textarea:focus,
+.event-form-page .event-form select:focus {
+  background: #ffffff;
+  border-color: #b38bd8;
+  box-shadow: 0 0 0 3px #f0e5fa;
+}
+
+.event-form input::placeholder,
+.event-form textarea::placeholder {
+  color: #b2a2c0;
+}
+
+/* =========================
+   日付・時間
+========================= */
+
+.event-form input[type="date"],
+.event-form input[type="time"] {
+  cursor: pointer;
+  min-width: 0;
+}
+
+.event-form input::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+/* 日程選択ボタン */
+.event-form .event-date-field button {
+  padding: 10px 22px;
+  margin: 0 8px 12px 0;
+  background: #f5effb;
+  border: 1.5px solid #dfd2ed;
+  border-radius: 25px;
+  color: #79528e;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* 選択中のボタン */
+.event-form .event-date-field button.selected {
+  background: #a17acb;
+  border-color: #a17acb;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(161, 122, 203, 0.2);
+}
+
+/* ホバー時 */
+.event-form .event-date-field button:hover {
+  border-color: #df83b5;
+  transform: translateY(-2px);
+}
+
+/* 日付入力欄の余白 */
+.event-form .event-date-field input[type="date"] {
+  margin-bottom: 12px;
+}
+
+/* チェックボックス */
+
+.event-form input[type="checkbox"] {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+  accent-color: #a17acb;
+  cursor: pointer;
+}
+
+.event-form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* =========================
+   メモ・プルダウン
+========================= */
+
+.event-form textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.event-form select {
+  cursor: pointer;
+}
+
+/* =========================
+   推しの選択欄
+========================= */
+
+.event-form .oshi-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: #faf7ff;
+  border: 1px solid #eee4f6;
+  border-radius: 16px;
+}
+
+.event-form .oshi-options button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  width: 82px;
+  height: 82px;
+  padding: 8px;
+
+  background: #ffffff;
+  border: 3px solid #e2d5f3;
+  border-radius: 50%;
+  color: #79528e;
+
+  font-family: inherit;
+  font-size: 28px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* なしボタン */
+
+.event-form .oshi-options button:first-child {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 推しの名前 */
+
+.event-form .oshi-options button > span:last-child {
+  max-width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 画像アイコン */
+
+.event-form .oshi-options img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* マウスを重ねたとき */
+
+.event-form .oshi-options button:hover {
+  background: #edf6ff;
+  border-color: #b9d9f3;
+  transform: translateY(-3px);
+}
+
+/* 選択中の推し */
+
+.event-form .oshi-options button.selected {
+  background: #fce7f3;
+  border-color: #df83b5;
+  color: #a54b80;
+  box-shadow: 0 3px 10px rgba(223, 131, 181, 0.2);
+}
+
+.event-form .oshi-options button:active {
+  transform: scale(0.96);
+}
+
+.event-form p {
+  color: #9b87ae;
+  font-size: 13px;
+}
+
+/* =========================
+   保存・キャンセルボタン
+========================= */
+
+.event-form .form-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid #eee4f6;
+}
+
+.event-form .form-buttons button {
+  flex: 1;
+  max-width: 220px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* 保存ボタン */
+
+.event-form .form-buttons button[type="submit"] {
+  background: #a17acb;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(161, 122, 203, 0.25);
+}
+
+.event-form .form-buttons button[type="submit"]:hover {
+  background: #8b62b8;
+  transform: translateY(-2px);
+}
+
+/* 保存中 */
+
+.event-form .form-buttons button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: wait;
+  transform: none;
+}
+
+/* キャンセルボタン */
+
+.event-form .form-buttons button[type="button"] {
+  background: #f1e9f8;
+  color: #79528e;
+}
+
+.event-form .form-buttons button[type="button"]:hover {
+  background: #e5d7f1;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   スマートフォン対応
+========================= */
+
+@media (max-width: 600px) {
+  .event-form-page {
+    width: calc(100% - 20px);
+    margin: 15px auto;
+    padding: 24px 12px;
+    border-radius: 20px;
+  }
+
+  .event-form-page h1 {
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+
+  .event-form-page .event-form {
+    padding: 20px 16px;
+    gap: 18px;
+  }
+
+  .event-form input,
+  .event-form textarea,
+  .event-form select {
+    font-size: 16px;
+  }
+
+  .event-form .oshi-options {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .event-form .oshi-options button {
+    width: 72px;
+    height: 72px;
+    font-size: 24px;
+  }
+
+  .event-form .form-buttons {
+    gap: 10px;
+  }
+
+  .event-form .form-buttons button {
+    padding: 12px;
+    font-size: 13px;
+  }
+}
